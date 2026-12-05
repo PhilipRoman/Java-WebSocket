@@ -959,6 +959,7 @@ public class Draft_6455 extends Draft {
     //Checking if the current continuous frame contains a correct payload with the other frames combined
     if (curop == Opcode.CONTINUOUS && currentContinuousFrame != null) {
       addToBufferList(frame.getPayloadData());
+      checkBufferLimit();
     }
   }
 
