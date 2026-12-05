@@ -273,6 +273,10 @@ public class Draft_6455 extends Draft {
       log.trace("acceptHandshakeAsServer - Wrong websocket version.");
       return HandshakeState.NOT_MATCHED;
     }
+    if (!basicAccept(handshakedata)) {
+      log.trace("acceptHandshakeAsServer - Missing/wrong upgrade or connection in handshake.");
+      return HandshakeState.NOT_MATCHED;
+    }
     HandshakeState extensionState = HandshakeState.NOT_MATCHED;
     String requestedExtension = handshakedata.getFieldValue(SEC_WEB_SOCKET_EXTENSIONS);
     for (IExtension knownExtension : knownExtensions) {
